@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox
+  namespace: rakshak-ai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rakshak-sandbox
+  template:
+    metadata:
+      labels:
+        app: rakshak-sandbox
+    spec:
+      containers:
+        - name: sandbox
+          image: rakshak-ai/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sandbox
+  namespace: rakshak-ai
+spec:
+  selector:
+    app: rakshak-sandbox
+  ports:
+    - port: 8080
+      targetPort: 8080

@@ -1,0 +1,6 @@
+source,sender,message,label,scam_type
+sms,+911234567890,"Your SBI KYC expires today. Verify now at https://sbi-verify-example.test",1,KYC Scam
+sms,+919876543210,"Congratulations! You won a lottery. Pay processing fee using UPI link https://pay-example.test",1,UPI Scam
+whatsapp_notification,Unknown,"Courier failed. Update address at https://india-post-help-example.test",1,Fake Courier Scam
+manual,Friend,"Here is the dinner location https://maps.example.test",0,Safe
+sms,BANK,"INR 500 debited from your account. If not you, call bank helpline printed on card.",0,Safe

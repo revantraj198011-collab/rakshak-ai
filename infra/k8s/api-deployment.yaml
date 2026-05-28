@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: rakshak-ai
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rakshak-api
+  template:
+    metadata:
+      labels:
+        app: rakshak-api
+    spec:
+      containers:
+        - name: api
+          image: rakshak-ai/api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: rakshak-config
+            - secretRef:
+                name: rakshak-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: rakshak-ai
+spec:
+  selector:
+    app: rakshak-api
+  ports:
+    - port: 8000
+      targetPort: 8000

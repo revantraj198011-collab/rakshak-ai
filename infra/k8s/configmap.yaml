@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rakshak-config
+  namespace: rakshak-ai
+data:
+  SANDBOX_SERVICE_URL: http://sandbox:8080
+  REPORT_THRESHOLD: "7.0"
+  RATE_LIMIT_PER_MINUTE: "60"

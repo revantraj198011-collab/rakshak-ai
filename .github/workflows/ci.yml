@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install API dependencies
+        run: pip install -r services/api/requirements.txt
+      - name: Lint API
+        run: ruff check services/api
+      - name: Test API
+        run: PYTHONPATH=services/api pytest services/api/tests
+
+  ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ML dependencies
+        run: pip install -r services/ml/requirements.txt
+      - name: Test ML
+        run: PYTHONPATH=services/ml pytest services/ml/tests
+
+  sandbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install sandbox dependencies
+        working-directory: services/sandbox
+        run: npm install
+      - name: Validate sandbox package
+        working-directory: services/sandbox
+        run: npm test
